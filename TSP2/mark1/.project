@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>mark1</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>src/Evolutiontest.java</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Evolutiontest.java</locationURI>
+		</link>
+		<link>
+			<name>src/FileIO.java</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/FileIO.java</locationURI>
+		</link>
+		<link>
+			<name>src/Town.java</name>
+			<type>1</type>
+			<locationURI>PROJECT_LOC/Town.java</locationURI>
+		</link>
+	</linkedResources>
+</projectDescription>
