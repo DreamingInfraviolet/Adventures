@@ -1,0 +1,20 @@
+setPrecision[25]
+
+r = 6371.01
+h = 0
+
+h= r / sin[pi/2-900/r]  - r
+
+deltad = 0
+
+
+for deltad = 0 to 900 step 10
+{
+dsquared = r^2 + (r+h)^2 - 2 r (r + h) cos [deltad/r]
+
+theta = acos [-(2 r h + h^2 - dsquared) / (2 sqrt[dsquared] r)]
+theta = theta / pi * 180 - 90
+
+println [theta]
+}
+

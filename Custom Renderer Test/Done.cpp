@@ -1,0 +1,6 @@
+/*
+Triangle and Vertex struct.
+
+
+
+*/

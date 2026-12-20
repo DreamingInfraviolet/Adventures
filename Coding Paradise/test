@@ -1,0 +1,8 @@
+#include "MiscFunctionsDrak.h"
+
+int main ()
+{
+string test = "uuuuuuu+gahetr";
+EraseChars (test, true, "+");
+cout << test;
+}

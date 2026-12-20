@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.2" tiledversion="1.2.5" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="11">
+ <tileset firstgid="1" name="Test" tilewidth="16" tileheight="16" tilecount="1024" columns="32">
+  <image source="../tilesets/misc.png" trans="000000" width="512" height="512"/>
+  <terraintypes>
+   <terrain name="Grass" tile="-1"/>
+   <terrain name="Dirt" tile="-1"/>
+  </terraintypes>
+  <tile id="134" terrain="1,1,1,0"/>
+  <tile id="135" terrain="1,1,0,0"/>
+  <tile id="136" terrain="1,1,0,0"/>
+  <tile id="137" terrain="1,1,0,0"/>
+  <tile id="138" terrain="1,1,0,1"/>
+  <tile id="166" terrain="1,0,1,0"/>
+  <tile id="167" terrain="0,0,0,0"/>
+  <tile id="168" terrain="0,0,0,0"/>
+  <tile id="169" terrain="0,0,0,0"/>
+  <tile id="170" terrain="0,1,0,1"/>
+  <tile id="196" terrain="0,0,0,1"/>
+  <tile id="197" terrain="0,0,1,0"/>
+  <tile id="198" terrain="1,0,1,0"/>
+  <tile id="199" terrain="0,0,0,0"/>
+  <tile id="200" terrain="0,0,0,0"/>
+  <tile id="201" terrain="0,0,0,0"/>
+  <tile id="202" terrain="0,1,0,1"/>
+  <tile id="228" terrain="0,1,0,0"/>
+  <tile id="229" terrain="1,0,0,0"/>
+  <tile id="230" terrain="1,0,1,0"/>
+  <tile id="231" terrain="0,0,0,0"/>
+  <tile id="232" terrain="0,0,0,0"/>
+  <tile id="233" terrain="0,0,0,0"/>
+  <tile id="234" terrain="0,1,0,1"/>
+  <tile id="262" terrain="1,0,1,1"/>
+  <tile id="263" terrain="0,0,1,1"/>
+  <tile id="264" terrain="0,0,1,1"/>
+  <tile id="265" terrain="0,0,1,1"/>
+  <tile id="266" terrain="0,1,1,1"/>
+ </tileset>
+ <tileset firstgid="1025" name="Well" tilewidth="16" tileheight="32" tilecount="512" columns="32">
+  <image source="../tilesets/misc.png" trans="000000" width="512" height="512"/>
+ </tileset>
+ <tileset firstgid="1537" name="collision" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+  <image source="../tilesets/collision.png" trans="ff00ff" width="16" height="16"/>
+ </tileset>
+ <tileset firstgid="1538" name="Trees" tilewidth="48" tileheight="64" tilecount="80" columns="10">
+  <image source="../tilesets/trees.png" trans="000000" width="512" height="512"/>
+ </tileset>
+ <layer id="1" name="Tile Layer 2" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJzFlV1SgzAUhcOTVtdtq3QdZQKuwwrpOuoQ3IQ303Omh0wNvFgfziSl9y/fvQTvnGtNncnfcd+bBlO48340RdP0D3uuA/aDsBix9mDk4Ruy/wJ8vawlzjkDD4WsNs1JO/pM4tOLTYnzhJiM38tZ0/MP06Zy7gj7Dnaspc3iBfEvcY6wi8KgRZykk+nF9InfPEsr64R89GdtJc7Mwx5FiZ10Nr2avuT5KCtj8RwTYvLsv3GmD/MHsH2qLnqEjtI7Zc8a6BulByXOPH+PNf33bmqgrelgepAeJwY1GJAT1Ur8EucovuwZe0odkD/l5jnZh5wvZ3Npnmk74Hli+FxdczXI3WT5yZ75tPdr7g3v5nWeJE/SzvTmLrOV2O6RP59x+jPm0v1MtqyTvavddY45N2SxQ372XGepxXwscWa99O2kZn1HOrA44Jxnyb2p5vP9DVYlzmTDs+s86h00ufm73MnvWmpIfU9Mtis45+8wGfA+1nuC/pzhKDXs0fc18xzc/BvDd7h38777zD6/f6m138E1s3drr/fkkv0tmzVM/mL/A4btvhM=
+  </data>
+ </layer>
+ <layer id="2" name="start" width="30" height="20">
+  <data encoding="base64" compression="zlib">
+   eJztVO0OgzAIbJXVR9HV59yeeyFKwhgqTc9/u4RY6cdxQEjpDwGVX9/g+BCw74438Vg+j4f3tF/nAa3/iJ+x5m2/qDPTSdxRHq3nodbPvFndTf6ReFFKb/r2VcMrtnZwR+rk6UNojnDPhoO19vZZa08s4NoyemoWgc6LxC+903pf8t2S66Oz0TeQ88Obz3fBzkTxMdCzeij+9+ocElrTGIzD3msFmXcsH53UoLcXUBqu8AHsJQcg
+  </data>
+ </layer>
+ <layer id="3" name="collision" width="30" height="20" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJzNlVEOgDAIQ7cf739kv0zMYqHtQCVZ4ibw2IpzHmPM5vFkXzAvbmZvcu9xndzMD9Xk+jC1rXnQ85pvV1+Uk+Ez3CxO0VE5Z0ezHW40d/xZfZVeRsxI6yyWWXdqQu+z3lQZ6n6r9uiecwW/Sl/nfmG47vcU3ZNObajXlH8Uw+0Yf7QTXgwGNg==
+  </data>
+ </layer>
+</map>

@@ -1,0 +1,128 @@
+﻿
+            /*
+//Try to compare two strings
+string strA = "00000000010010000110010101000110111100100101100011011000011000110110111101101101011100000111010101110100011001010111001000100001";
+string strB = "01000000110100001010010101101100011011000110111101100000011001111110111101101101011100000111010101110100011001010111001001100001";
+
+//assumes A.len=B.len
+
+int bestA = 0, bestB = 0, bestDistance = 99999999;
+
+for(int aOffset=0; aOffset<strA.Length;++aOffset)
+    for(int bOffset=0; bOffset<strB.Length;++bOffset)
+    {
+        //Find difference
+        int aIndex = aOffset, bIndex = bOffset, distance = 0;
+        for (int i = 0; i < strA.Length; ++i)
+            distance += (strA[(aOffset + i) % strA.Length] ==
+                         strB[(bOffset + i) % strB.Length] ?
+                         0:1);
+
+        //If the distance is better...
+        if(distance < bestDistance)
+        {
+            bestA = aOffset;
+            bestB = bOffset;
+            bestDistance = distance;
+        }
+    }
+
+Console.WriteLine("Best A offset: " + bestA);
+Console.WriteLine("Best B offset: " + bestB);
+Console.WriteLine();
+Console.WriteLine("Best A and B respectively:");
+
+for (int i = 0; i < strA.Length; ++i)
+    Console.Write(strA[(bestA + i) % strA.Length]);
+Console.WriteLine();
+for (int i = 0; i < strB.Length; ++i)
+    Console.Write(strB[(bestB + i) % strB.Length]);
+
+return;
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+            bool sw = false;
+            while(true)
+            {
+                try
+                {
+                    /*
+                    int bytes = 1;
+                    byte[] buffer = new byte[bytes];
+                    port.Read(buffer, 0, bytes);
+                    for (int i = 0; i < bytes; ++i)
+                        Console.Write((char)buffer[i] + "   "+Convert.ToString(buffer[i],2).PadLeft(8, '0'));
+                    Console.WriteLine();
+
+                    if (sw)
+                    {
+                        Console.WriteLine("Sending GO signal " + 0x12);
+                        port.Write(new byte[] { 0x12 }, 0, 1);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Sending STOP signal " + 0x23);
+                        port.Write(new byte[] { 0x23 }, 0, 1);
+                    }
+
+                    sw = !sw;
+
+                    System.Threading.Thread.Sleep(199);
+
+                    byte[] input = { 0 };
+                    port.Read(input, 0, 1);
+                    Console.WriteLine("Read: " + input[0]);
+                    */
+                    
+
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine("Timeout");
+                }
+            }
+
+                /*
+            while(true)
+            {
+                char[] msg = "Hi robot!".ToArray();
+                Console.Write("Sending: " + msg);
+                for (int i = 0; i < 11; ++i)
+                    Console.Write((char)msg[i]);
+                Console.WriteLine();
+                port.Write(msg, 0, 11); 
+
+
+                Console.Write("Receiving: ");
+                byte[] buffer = new byte[11];
+                port.Read(buffer, 0, 11);
+                for (int i = 0; i < 11; ++i)
+                    Console.Write((char)buffer[i]);
+                Console.WriteLine();
+            }
+                */
+
+            /*
+            Console.WriteLine("Sending data"); 
+            for (int i = 0; i < 1000; ++i)
+            {
+                Console.WriteLine("Sending message " + i);
+                port.WriteLine("HELLLOOOOOOOOO");
+            }
+            port.Close();
+            */
+
+        }
+    }
+}

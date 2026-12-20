@@ -1,0 +1,13 @@
+site_name: ScathingFire
+site_description: Clean and prepare data for easy data science
+site_author: Volodymyr Sereda
+repo_url: https://github.com/LightOfSaturn/scathing-fire
+
+theme: readthedocs
+
+nav:
+- Home: index.md
+- About:
+  - Release Notes: about/changelog.md
+  - Contributing: about/contributing.md
+  - License: about/license.md

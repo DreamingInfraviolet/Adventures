@@ -1,0 +1,79 @@
+#include <string>
+#include "SDL/SDL.h"
+#include <math.h>
+#include <fstream>
+#include <iostream>
+using namespace std;
+//ofstream Log;
+ 
+#include "VectorDrak.h"
+#include "DrakSDL.h"
+#include "MathDrak.h"
+#include "Renderer.h"
+
+ 
+const char name [] = "Current.bmp";
+
+double f (double x) {x +=2;}
+
+void ComplexNumber (double a, double i);
+
+int main (int argc, char* argv[])
+{
+
+double h = 0.0000000000001;
+
+double x = 2;
+
+double result = (f(x + h) - f(x)) / h;
+
+Log << result;
+
+
+
+
+
+/*	
+//Initialise. 
+start (); 
+Log.open ("log.txt"); if (!Log.is_open()) return 3;
+Log << "beginning";
+screen = SDL_SetVideoMode ( SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP, SDL_SWSURFACE);
+if (screen == NULL) return 1;
+
+image = load_image ("marbles.bmp");
+//apply_surface (image, screen);
+SDL_UpdateRect(screen, 0, 0, image->w, image->h);
+////////////////////////////////////////////////////////
+Uint8 a[3] = {255,255,255};
+
+ClearColour (Uint8(0), Uint8(0), Uint8(255));
+triangle2D tri (55,50,550,50,300,500);
+DrawTriangleWireframe (tri, Uint8(255), Uint8(0), Uint8(0), 10);
+
+
+line na (55,50,550,50);
+//DrawLine (na, a[0] ,a[1],a[2]);
+//DrawLine (550, 50,300,500, a[0],a[1],a[2]);
+//DrawLine (300,500,55,50, a[0],a[1],a[2]);
+
+DrawLine (50,50,700,600, (Uint8)0, Uint8(255), Uint8(0), 4);
+
+SDL_Flip (screen);
+
+//////////////////////////////////////////////////////////
+
+SDL_SaveBMP(screen, name);
+
+//Finish up :3 
+SDL_Delay (50000);
+SDL_FreeSurface (image);
+Log.close(); 
+SDL_Quit();*/
+
+
+
+
+return 0;
+
+}

@@ -1,0 +1,43 @@
+reverseNumber[num, partial = 0] :=
+{
+if num == 0
+	return partial
+
+a=floor[num/10]
+b=partial*10+num%10
+
+return reverseNumber [a,b]
+}
+
+
+min = 100
+max = 999
+answer = -1
+temp = 0
+
+A=0
+B=0
+a=max
+b=max
+
+inca=true
+
+for a = min to max
+for b = min to a
+{
+temp = a*b
+
+reverse = reverseNumber[temp]
+
+if temp == reverse && answer < reverse
+{
+	A=a
+	B=b
+	answer = temp
+
+}
+
+
+}
+
+println ["Answer: "+answer+" ("+A+", "+B+")"]

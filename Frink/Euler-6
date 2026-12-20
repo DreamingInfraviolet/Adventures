@@ -1,0 +1,13 @@
+max = 100
+
+list = makeArray[[max]]
+
+for i = 1 to max 
+list@(i-1)=i
+
+total = sum[list]
+
+for i = 1 to max 
+list@(i-1) = i^2
+
+println [total^2-sum[list]]

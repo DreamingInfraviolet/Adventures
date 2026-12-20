@@ -1,0 +1,43 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[sub_resource type="Shader" id=1]
+code = "shader_type spatial;
+
+float height(vec2 position) {
+	return sin(position.x);
+}
+
+void vertex() {
+    VERTEX.y += height(VERTEX.xz);
+	
+	// Determines how far to step along the surface to find the next point required in calculating the normal vector.
+	const float normalDelta = 0.001;
+	
+	// We need to find the tangent and binormal vectors, so we need to \"move\" a bit and see where we end up
+	// so that we can calculate the movement vector. Sadly this means we need to calculate the height
+	// multiple times.
+	// In this implementation, we calculate the slope using the calculus method of sampling twice at each end
+	// around a point:
+	// TANGENT = normalize(vec3(0.0, height(VERTEX.xz + vec2(0.0, normalDelta/2.0)) - height(VERTEX.xz - vec2(0.0, normalDelta/2.0)), normalDelta));
+	// BINORMAL = normalize(vec3(normalDelta, height(VERTEX.xz + vec2(normalDelta/2.0, 0.0)) - height(VERTEX.xz - vec2(normalDelta/2.0, 0.0)), 0.0));
+	
+	// In this optimised method, we sample only in one direction:
+	TANGENT = normalize(vec3(0.0, height(VERTEX.xz + vec2(0.0, normalDelta)) - VERTEX.y, normalDelta));
+	BINORMAL = normalize(vec3(normalDelta, height(VERTEX.xz + vec2(normalDelta, 0.0)) - VERTEX.y, 0.0));
+	
+	NORMAL = cross(TANGENT, BINORMAL);
+}
+
+void fragment() {
+// Output:0
+
+}
+
+void light() {
+// Output:0
+
+}
+"
+
+[resource]
+shader = SubResource( 1 )
