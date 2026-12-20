@@ -1,0 +1,13 @@
+{
+    "version": "0.1.0",
+    "configurations": [
+        {
+            "name": "index.html",
+            "type": "chrome",
+            "request": "launch",
+            "sourceMaps": true,
+            "preLaunchTask": "Client Build",
+            "file": "${workspaceFolder}/dist/index.html"
+        },
+    ]
+}
