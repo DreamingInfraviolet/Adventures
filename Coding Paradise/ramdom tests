@@ -1,0 +1,25 @@
+#include <iostream>
+#include <time.h>
+#include	<map>
+
+using namespace std;
+
+
+int main ()
+{
+clock_t start;
+double duration;
+cout.precision (9);
+
+
+string testStr;
+volatile float test = 99999999;
+
+start = clock();
+
+for (unsigned i; i < 200000000u; i++) test*=2.0f;
+
+duration = (clock()-start)/(double)CLOCKS_PER_SEC;
+
+cout << duration;
+}

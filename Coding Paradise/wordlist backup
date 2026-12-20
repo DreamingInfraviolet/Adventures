@@ -1,0 +1,286 @@
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <cctype>
+//#include <sstream>
+#include <thread>
+#include <map>
+#include "MiscFunctionsDrak.h"
+#include <cstdlib>
+//not all needed, but too lazy to filter ;.;
+
+using namespace std;
+
+unsigned zerou = 0;
+
+inline string getWord (const string& text, unsigned int& pos)
+{
+string word;
+
+while (isalpha(text[pos])&&pos>0) pos--;
+while (!isalpha(text[pos])) pos++;
+
+while (isalpha (text[pos])||text[pos]=='\'')
+{word += text[pos];
+pos++;
+if (text[pos]=='\'' && !isalpha(text[pos+1])) break;
+}
+pos--;
+return word;
+
+}
+
+
+
+
+unsigned noOfSpaces (const string& text, unsigned start = 0, unsigned end = 0)
+{
+	if (!end) end = text.length(); //If end not given, manage
+
+	unsigned int count = 0;
+	for (unsigned i = 0; i < end; i++)
+	{
+	if (isblank (text[i])) count ++;
+	}
+
+return count;
+}
+
+
+class WordList
+{
+public:
+vector <string> list;
+vector <unsigned> count;
+
+unsigned total;
+
+//constructor
+WordList ()
+{
+total = 0;
+}
+
+string operator [] (unsigned pos)
+{
+return list[pos];
+}
+
+WordList operator + (WordList wlist)
+{
+wlist.list.insert(wlist.list.end(), list.begin(), list.end() );
+wlist.count.insert(wlist.count.end(), count.begin(), count.end() );
+wlist.total += total;
+
+return wlist;
+}
+
+void push_back (string str)
+{
+list.push_back (str);
+count.push_back (1);
+}
+
+void pop_back ()
+{
+list.pop_back();
+count.pop_back();
+}
+
+unsigned size ()
+{
+return list.size();
+}
+
+void order ()
+{
+if (list.size()>0)
+{
+
+for (unsigned i = 0; i < list.size()-1; i++)
+{
+if (count[i] < count[i+1]) //if to swap
+{
+
+// do the sorting...
+for(unsigned i=0; i<list.size()-1; i++)
+for(unsigned j=i+1; j<list.size(); j++)
+if(count[i] < count[j])
+{
+swap (list[i],list[j]);
+swap (count[i], count[j]);
+}
+
+}
+
+}
+
+}
+
+}
+
+
+void getTotal ()
+{
+total = 0;
+
+for (unsigned i = 0; i < list.size(); i++)
+{
+total += count[i];
+}
+
+}
+
+
+void save (string name)
+{
+const unsigned listSize = list.size();
+
+ofstream WordFrequency (name, ios::trunc);
+
+for (unsigned i = 0; i < listSize; i++)
+{
+WordFrequency << list[i]<<' '<<count[i]<<'\n';
+}
+
+WordFrequency.close();
+}
+
+void load (string name)
+{
+const unsigned listSize = list.size();
+
+ifstream WordFrequency (name);
+string line;
+unsigned pos = 0;
+string word;
+unsigned count_tmp = 0;
+char number [20];
+
+while (getline(WordFrequency, line))
+{
+word = getWord (line,pos);
+
+unsigned b = 0;
+for (unsigned a=pos+2; a<=line.size() && b<20; a++)
+        {
+            number[b]=line[a];
+            b++;
+        }
+
+
+count_tmp = atoi (number);
+
+list.push_back (word);
+count.push_back (count_tmp);
+pos = 0;
+}
+
+WordFrequency.close();
+
+getTotal();
+}
+
+
+
+double frequencyAt (unsigned pos)
+{
+if (total == 0) 
+{
+getTotal();
+if (total == 0) return 0; //if still no words ^^
+}
+return (double) count[pos] / total;
+}
+
+};
+
+
+inline void getWordListThread (WordList& list, const string& text, unsigned offset, unsigned limit)
+
+{
+
+unsigned wordStart = 0, wordEnd = 0;
+
+unsigned const orderInterval = 5000;
+
+unsigned orderCount = orderInterval;
+
+string word;
+
+map <string, unsigned> wordmap;
+
+
+
+//get end character pos
+
+while (!isalpha (text[limit-1])) limit--;
+
+//if (textLength < text.length()) textLength++;
+
+
+
+for (unsigned i = offset; i < limit; i++)
+
+{
+
+word =  (toLowerCase(getWord (text, wordEnd)));
+
+wordEnd++;
+
+
+
+if (wordmap.find (word) != wordmap.end()) wordmap[word]++;
+
+else	  wordmap.insert(pair<string, unsigned>(word, 1));
+
+
+
+i = wordEnd;
+
+
+cout << wordmap.size()<<'\n';
+}
+
+
+
+for (map<string,unsigned>::iterator it = wordmap.begin(); it != wordmap.end(); ++it)
+
+{
+
+list.list.push_back (it->first);
+
+list.count.push_back(it->second);
+
+}
+
+
+
+list.order();
+
+cout <<wordmap.size();
+
+list.getTotal();
+
+}
+
+
+
+WordList getWordList (const string& text)
+
+{
+
+//WordList list1, list2, list3, list4, final;
+
+
+
+WordList list1;
+
+
+
+getWordListThread (list1, text, 0, text.size());
+
+return list1;
+
+}

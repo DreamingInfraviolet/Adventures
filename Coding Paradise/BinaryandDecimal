@@ -1,0 +1,37 @@
+#include <vector>
+#include <string>
+#include <iostream>
+#include <math.h>
+
+using namespace std;
+
+template <class T, class T2>
+inline bool BitAt (T number, T2 pos)
+{
+return (number>>pos) & 1;
+}
+
+int main ()
+{
+unsigned short a = 3;
+string binary;
+unsigned int decimal = 0;
+
+cout<< "Enter the number in binary.\n";
+cin >> binary;
+cout<< "\n\n";
+
+int pos = 0;
+
+for (int n = binary.size()-2; n >= 0; n--)
+{
+if (binary[n] != 0) decimal += pow(2, pos);
+pos ++;
+
+}
+
+cout <<decimal;
+
+
+return 0;
+}

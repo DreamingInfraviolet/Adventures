@@ -1,0 +1,70 @@
+#include "SDL/SDL.h"
+#include <string>
+#include <math.h>
+#include <fstream>
+#include <time.h>
+using namespace std;
+//ofstream Log;
+
+typedef int typeTri;
+typedef int typeZ;
+
+#include "MathDrak.h"
+#include "VectorDrak.h"
+#include "DrakSDL.h"
+#include "Renderer.h"
+
+//Screen attributes.
+#define SCREEN_WIDTH 1920
+#define SCREEN_HEIGHT 1200
+
+
+
+typedef unsigned int Uint;
+
+
+int main (int argc, char* argv[])
+{
+//Initialise.
+start ();
+Log.open ("log.txt", std::ofstream::app); Log << "\n\n";
+screen = SDL_SetVideoMode ( SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP, SDL_SWSURFACE );
+if (screen == NULL) return 2;
+
+
+
+/////////////////////////////////////////////////////////
+SDL_LockSurface (screen);
+clock_t start = clock();
+
+Uint8 r = 255;
+Uint8 g = 200;
+Uint8 b = 150;
+//
+Triangle3D triangle (20,30,0,40,30,30,60,30,0);
+Vertex3D camera (40,0,15);
+
+const double farPlane = 100000;
+
+Vector cameraRay (0,-1);
+cameraRay +=farPlane;
+
+//DrawTriangle (3,3,4,8000,10000,6000,r,g,b);
+Log << (((double)clock() - start) / CLOCKS_PER_SEC);
+SDL_UnlockSurface(screen);
+SDL_Flip (screen);
+//////////////////////////////////////////////////////////
+
+
+Log.close();
+
+SDL_Delay (50000);
+
+SDL_FreeSurface (image);
+
+SDL_Quit();
+
+return 0;
+
+}
+	

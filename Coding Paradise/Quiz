@@ -1,0 +1,290 @@
+#include <iostream>
+#include <string>
+#include <fstream>
+#include <ctype.h>
+#include <vector>
+#include <algorithm>
+#include <random>
+#include <time.h>
+#include <cwchar>
+#include "MiscFunctionsDrak.h"
+
+using namespace std;
+
+unsigned int RandCounter = 0;
+int itemp;
+bool btemp;
+wstring stemp;
+unsigned short ustemp;
+char separator;
+double percentage;
+short input;
+int questionstage;
+int totalquestions;
+
+
+
+
+wstring GetWord (wstring &line, int start, int end)
+{
+bool searching = true;
+wstring word;
+
+int i = start-1;
+while (i < end)
+{
+i++;
+if (line[i] == ' ' && searching == true) continue;
+else searching = false;
+
+word += line [i];
+
+if (line[i] == separator || i == end)
+{
+break;
+}
+
+}
+for (int x = i; line[x] == ' '; x--) line.resize (line.size ()-1);
+return word;
+
+}
+
+void sswap (wstring& a, wstring& b)
+{
+wstring temp;
+temp = a;
+a = b;
+b = temp;
+}
+
+
+
+int main ()
+
+{
+
+
+wifstream list ("/sdcard/quiz.txt");
+if (!list.is_open()) {ErrorMessage ("Could not open the list :/");
+ return 1;}
+
+cout << "Enter the separating character. ('=', etc.)\n\n";
+cin >> separator;
+
+
+bool chinese;
+
+unsigned int NoOfLines = 0;
+
+//Get Vector
+vector <wstring> RandomList;
+//check line count  and fill string vector with lines. Doesnt check invalid lines.
+while (getline(list,stemp))
+{
+if (stemp.size() >0)
+{
+//Remove all before .
+if (separator != '.')
+{
+for (int z = 0; z < stemp.length() && stemp[z] != separator; z++)
+{
+if (stemp[z] == '.') {stemp.erase (0,z); break;}
+eraseChars (stemp, false, ".");
+}
+
+}
+}
+
+//Remove last spaces
+while (stemp[stemp.length()-1] == ' ') stemp.pop_back ();
+
+for (int i = 0; i < stemp.size(); i++)
+stemp[i] = tolower (stemp[i]);
+
+RandomList.push_back (stemp);
+NoOfLines ++;
+}
+
+srand ((unsigned) time (0) + RandCounter); RandCounter+=rand()%20;
+random_shuffle(RandomList.begin(), RandomList.end());
+
+
+
+list.close();
+////// Has vector :)
+
+//Determine list type!
+ustemp = 0;
+for (int i = 0; i<RandomList[0].size(); i++)
+{
+if (RandomList[0][i] == separator) ustemp ++;
+}
+
+if (ustemp == 1) chinese = false;
+else if (ustemp == 0) {ErrorMessage ("Could not find the separating character :/ Returning you to the start :P"); return main();}
+else chinese = true;
+//
+
+while (true)
+{
+
+
+
+cout << "How many questions would you like to ask?\n\n";
+cin >> questionstage;
+totalquestions = questionstage;
+
+int score = 0;
+
+bool ShowBoth = false;
+short toDisplay = 0;
+bool ReverseWords;
+
+if (chinese)
+{
+
+cout<< "Format: Chinese word = definition = character.";
+
+cout << "\n\nShow the chinese, or english word? Or both? c/e/b";
+input = GetInput ("c","e","b");
+
+if (input == 1) {chinese = false;}
+else if (input == 2) toDisplay = 1;
+else ShowBoth = true;
+
+}
+
+else
+{
+cout << "Choose format:\n1: question = answer\n2: answer = question\n(where '=' is the custo separating character you entered)\n\n";
+
+input = GetInput ("1", "2");
+ReverseWords = (input == 1) ? false:true;
+}
+
+cout << ".\n\n";
+
+//toDisplay (0 = chinese def, 1 english def)
+
+//Done getting all input needed :3
+
+
+
+//DO IT >XD
+
+wstring question, answer;
+int questionPos, answerPos;
+
+for (int i = 0;questionstage > 0; i++)
+{
+//Get question and answer :3
+
+//Traverse individual string.
+questionPos = 0;
+if (toDisplay == 1) {questionPos = RandomList[i].find(separator);
+GetWord (RandomList[i], questionPos, RandomList[i].length()-1);}
+
+answerPos = RandomList[i].length()-1;
+
+while (true)
+{
+if (RandomList[i][answerPos] == separator || answerPos == 0) {answerPos++; break;}
+else answerPos--;
+}
+
+
+question = GetWord (RandomList[i], questionPos, RandomList[i].length());
+
+ustemp = 0;
+if (ShowBoth)
+{
+while (ustemp != 2)
+{
+questionPos = (RandomList[i].find (separator, ustemp+1));
+ustemp ++;
+}
+
+question += ' ';
+question += GetWord (RandomList[i], questionPos, RandomList[i].length()-1);
+
+}
+
+answer = GetWord (RandomList[i], answerPos, RandomList[i].length()-1);
+
+if (ReverseWords) sswap(answer, question);
+
+
+wstring character;
+wcout << question << L" : ";
+wcin >> character;
+for (int i = 0; i < character.size(); i++)
+character[i] = tolower (character[i]);
+//character += L'\0';
+
+for (int o = 0; o <answer.size(); o++) 
+{if (answer[o] == ' ') answer.erase(o,1);
+else break;
+}
+
+for (int o = answer.size()-1; o>=0; o--)
+{if (answer[o] == ' ') answer.resize(answer.size()-1);
+else break;
+}
+
+if (character == answer)
+{cout <<"\nCorrect!\n\n";
+score++;
+}
+
+else
+wcout <<L"\nWrong answer!\nAnswer: "<<answer<<L"\n\n";
+
+wcout << RandomList[i];
+
+cout<< "\n\n";
+questionstage--;
+
+//allow repeating of  list
+if (i == NoOfLines -1)
+{
+srand (unsigned(time(0)) + RandCounter); RandCounter++;
+i = 0;
+random_shuffle(RandomList.begin(), RandomList.end());
+}
+
+}//end of testing
+
+cout << "\n\nYour score is " << score << "/" << totalquestions << "  (";
+percentage = score/(double)totalquestions*100;
+cout<<percentage<<"%)\n\n";
+
+//Comments ;)
+if (percentage == 100)
+cout << "Purrfect XD *huggles*";
+else if (percentage >= 90)
+cout << "Pretty awesome XD";
+else if (percentage >= 80)
+cout << "Pretty good :3";
+else if (percentage >= 70)
+cout << "Cool ^.^";
+else if (percentage >= 60)
+cout << "Tis okay, I guess ^-^";
+else if (percentage >= 50)
+cout << "Could be better O.o";
+else if (percentage >= 40)
+cout << "Not too good :/";
+else if (percentage >= 20)
+cout << "Failed :/";
+else
+cout << "Gaah, terrible D:";
+cout << "\n\n";
+
+cout <<"Quit/Retry? (q/r)";
+itemp = GetInput ("q", "r");
+if (itemp == 1) break;
+
+}//end of infinite main loop
+
+return 0;
+}

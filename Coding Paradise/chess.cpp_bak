@@ -1,0 +1,309 @@
+#include "SDL.h"
+#include <string>
+#include <math.h>
+#include <fstream>
+#include <vector>
+#include <time.h>
+using namespace std;
+// ofstream Log;
+
+
+
+
+
+#include "DrakSDL.h"
+#include "chess.h"
+ #include "chessAI.h"
+// Screen attributes.
+// #define SCREEN_WIDTH 600
+// #define SCREEN_HEIGHT 600
+
+
+
+typedef unsigned int Uint;
+
+
+
+
+
+int main(int argc, char *argv[])
+{
+	// Initialise.
+	SDL_Init (SDL_INIT_VIDEO);
+
+	Log.open("log.txt", std::ofstream::app);
+	Log << "\n\n";
+	screen =
+		SDL_SetVideoMode(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP,
+						 SDL_SWSURFACE);
+	if (screen == NULL)
+		return 2;
+
+	SDL_Event event;
+	// ///////////////////////////////////////////////////////
+	Uint8 r = 255;
+	Uint8 g = 200;
+	Uint8 b = 10;
+	// 
+
+	SDL_Surface *figures[13];
+	figures[0] = NULL;
+	figures[1] = load_image("chess/king_w.bmp");
+	figures[2] = load_image("chess/queen_w.bmp");
+	figures[3] = load_image("chess/rook_w.bmp");
+	figures[4] = load_image("chess/bishop_w.bmp");
+	figures[5] = load_image("chess/knight_w.bmp");
+	figures[6] = load_image("chess/pawn_w.bmp");
+
+	figures[7] = load_image("chess/king_b.bmp");
+	figures[8] = load_image("chess/queen_b.bmp");
+	figures[9] = load_image("chess/rook_b.bmp");
+	figures[10] = load_image("chess/bishop_b.bmp");
+	figures[11] = load_image("chess/knight_b.bmp");
+	figures[12] = load_image("chess/pawn_b.bmp");
+
+
+
+	Figures board[8][8];
+
+
+
+	Figures rowWhite[] =
+		{ rook_w, knight_w, bishop_w, queen_w, king_w, bishop_w, knight_w,
+		rook_w
+	};
+
+	Figures rowBlack[] =
+		{ rook_b, knight_b, bishop_b, king_b, queen_b, bishop_b, knight_b,
+		rook_b
+	};
+
+	// initialise board :3
+	for (int i = 0; i < 8; i++)
+	{
+		board[i][0] = rowBlack[i];
+		board[i][7] = rowWhite[i];
+		board[i][1] = pawn_b;
+		board[i][6] = pawn_w;
+	}
+
+	for (int i = 0; i < 8; i++)
+		for (int j = 2; j < 6; j++)
+			board[i][j] = empty;
+	// 
+
+
+
+	// Render :D
+	bool blackOrWhite = true;	// true = black
+
+	int cursorPos[2] = { 4, 7 };
+	int selection[2] = { 10, 10 };
+	bool selected = false;
+	vector < pair < int, int > >possibleMoves;
+
+
+	Uint8 c = 0;
+	while (true)				// main game loop
+	{
+
+
+		SDL_LockSurface(screen);
+		SDL_FillRect(screen, NULL, 0x000000);
+
+
+		if (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_KEYDOWN)
+			{
+				switch (event.key.keysym.sym)
+				{
+				case SDLK_RIGHT:
+					if (cursorPos[0] < 7)
+						cursorPos[0]++;
+					else
+						cursorPos[0] = 0;
+					break;
+				case SDLK_LEFT:
+					if (cursorPos[0] > 0)
+						cursorPos[0]--;
+					else
+						cursorPos[0] = 7;
+					break;
+				case SDLK_DOWN:
+					if (cursorPos[1] < 7)
+						cursorPos[1]++;
+					else
+						cursorPos[1] = 0;
+					break;
+				case SDLK_UP:
+					if (cursorPos[1] > 0)
+						cursorPos[1]--;
+					else
+						cursorPos[1] = 7;
+					break;
+				case SDLK_RETURN:
+
+					bool movable = false;
+					for (int i = 0; i < possibleMoves.size(); i++)
+					{
+						if (possibleMoves[i].first == cursorPos[0] &&
+							possibleMoves[i].second == cursorPos[1])
+						{
+							movable = true;
+							break;
+						}
+					}
+
+					if (selected && movable)
+					{			// move piece
+if (board[selection[0]][selection[1]] == pawn_w && cursorPos[1] == 0) board[cursorPos[0]][cursorPos[1]] = queen_w;
+else board[cursorPos[0]][cursorPos[1]] =
+							board[selection[0]][selection[1]];
+
+						board[selection[0]][selection[1]] = empty;
+						selected = false;
+
+//ai:
+vector<int> aiDecision = aiChooseMove (board);
+
+board[aiDecision[2]][aiDecision[3]] = board[aiDecision[0]][aiDecision[1]];
+
+board[aiDecision[0]][aiDecision[1]] = empty;
+
+					}
+
+					else
+					{
+
+						if (board[cursorPos[0]][cursorPos[1]] != empty && board[cursorPos[0]][cursorPos[1]] < 7)
+						{
+							if (!selected)
+							{
+
+								possibleMoves =
+									getMoves(cursorPos[0], cursorPos[1],
+											 board);
+
+								if (possibleMoves.size() != 0)
+								{
+									selected = true;
+									selection[0] = cursorPos[0];
+									selection[1] = cursorPos[1];
+								}
+
+							}
+							else
+							{
+								selected = false;
+								possibleMoves.clear();
+							}
+
+						}
+
+					}
+					break;
+
+				}
+			}
+
+		}
+
+
+
+		// draw board :3
+		for (int i = 0; i < 8; i++)
+		{
+
+			for (int j = 0; j < 8; j++)
+			{
+				if (blackOrWhite)
+					drawSquare(i, j, Uint8(255), Uint8(255), Uint8(255));
+				else
+					drawSquare(i, j, Uint8(30), Uint8(0), Uint8(0));
+				blackOrWhite = !blackOrWhite;
+			}
+
+			blackOrWhite = !blackOrWhite;
+		}
+		// 
+
+
+
+
+		unsigned int ticks = SDL_GetTicks() / 70;
+
+		// Draw possible moves :3
+		if (selected)
+		{
+			for (int i = 0; i < possibleMoves.size(); i++)
+				drawSquare(possibleMoves[i].first, possibleMoves[i].second, r,
+						   g, b, true);
+		}
+
+		if (ticks % 10 < 5)
+		{
+			if (selected)
+				drawSquare(selection[0], selection[1], Uint8(160), Uint8(0),
+						   Uint8(0));
+
+
+			drawSquare(cursorPos[0], cursorPos[1], Uint8(255), Uint8(0),
+					   Uint8(0));
+		}
+
+
+
+		// draw figures :3
+		SDL_UnlockSurface(screen);
+
+		for (int i = 0; i < 8; i++)
+		{
+
+			for (int j = 0; j < 8; j++)
+			{
+				drawFigure(i, j, figures[board[i][j]]);
+			}
+
+		}
+		// 
+
+
+
+		SDL_Flip(screen);
+
+	}
+
+
+
+
+
+
+
+
+
+
+	// ////////////////////////////////////////////////////////
+	Log.close();
+
+	SDL_Delay(50000);
+
+	SDL_FreeSurface(figures[1]);
+	SDL_FreeSurface(figures[2]);
+	SDL_FreeSurface(figures[3]);
+	SDL_FreeSurface(figures[4]);
+	SDL_FreeSurface(figures[5]);
+	SDL_FreeSurface(figures[6]);
+	SDL_FreeSurface(figures[7]);
+	SDL_FreeSurface(figures[8]);
+	SDL_FreeSurface(figures[9]);
+	SDL_FreeSurface(figures[10]);
+	SDL_FreeSurface(figures[11]);
+	SDL_FreeSurface(figures[12]);
+
+
+
+	SDL_Quit();
+
+	return 0;
+}

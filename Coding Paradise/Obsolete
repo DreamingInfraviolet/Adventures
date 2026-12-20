@@ -1,0 +1,120 @@
+
+/////////////////////////////////////////////////////////////////////////////////
+/*
+//Obsolete Rendering Functions:
+
+//Get greyscale
+
+void GetGreyscale ()
+{
+unsigned char pixel[3]; //colour in RGB.
+unsigned char average;
+
+//scroll through x and y
+for (int x = 0; x < SCREEN_WIDTH; x ++)
+{
+	
+	for (int y = 0; y < SCREEN_HEIGHT; y ++)
+	
+	{
+		//For each pixel:
+		
+		GetPixel (x, y, pixel[0], pixel[1], pixel[2]); //Get pixel colour.
+	   average = ((pixel [0] + pixel[1] + pixel[2]) / 3);
+		pixel[0] = average;
+		pixel[1] = average;
+		pixel[2] = average;
+		SetPixel (x, y, pixel[0], pixel[1], pixel[2]);
+		//Done getting greyscale
+	}
+
+}
+
+SDL_Flip(screen);
+}
+
+
+
+//////////////
+//Current projects:
+
+
+void Experiment2()
+{
+RenderInterval = 10;
+Uint8 MinDifference = 9;
+Uint8 T = 255; //Set true and false colour.
+Uint8 F = 0;
+Uint step = 2; //Set block dimension.
+Uint NoOfPixels = pow (step,2); //Number of pixels in block.
+Uint8 PixelBlock [NoOfPixels] [3]; //Init pixel block.
+
+//Main loop:
+//For each x coord:
+for (int  x = 0, RenderPoint = 0; x < SCREEN_WIDTH; x+= step, RenderPoint ++)
+{SDL_LockSurface (screen);
+	//For each y coord:
+	for (int y= 0, satisfied = 0; y < SCREEN_HEIGHT;  y += step)
+	{
+	//For each block:
+
+   //Fill pixel array, again :P
+
+	for (Uint pixel = 0, x_offset = 0, y_offset = 0; pixel < NoOfPixels; pixel++)
+	
+		{
+		//For each pixel:
+
+		//Retrieve pixel.
+		GetPixel (int(x + x_offset), int(y + y_offset), PixelBlock [pixel] [0], PixelBlock [pixel] [1], PixelBlock [pixel] [2]);
+		
+		MoveCoord (x_offset, y_offset, step, step);
+		}
+	//Pixel array is full.
+	
+	//Check whether the pixel block contains a line.
+	
+	for (int MainPixel = 0; MainPixel < NoOfPixels; MainPixel ++)
+	
+	{
+		for (int ComparingAgainst = MainPixel + 1; ComparingAgainst < NoOfPixels; ComparingAgainst ++)
+		{
+		if ((ColourDifference (PixelBlock [MainPixel][0], PixelBlock [ComparingAgainst][0]) > MinDifference) || (ColourDiffererence (PixelBlock [MainPixel][1], PixelBlock [ComparingAgainst][1]) > MinDifference) || (ColourDifference (PixelBlock [MainPixel][2], PixelBlock [ComparingAgainst][2]) > MinDifference))
+		satisfied ++;
+	
+		
+		}
+	}
+		
+	if (satisfied > step) SetPixel (NewX, NewY, T,T,T);
+	else SetPixel (NewX, NewY, F,F,F);
+	satisfied = 0;
+	MoveCoord (NewX,NewY, SCREEN_WIDTH/step, SCREEN_HEIGHT/step);
+
+} //end of y
+
+if (RenderPoint == RenderInterval)
+{
+SDL_UnlockSurface (screen);
+	SDL_Flip(screen);
+	RenderPoint = 0;
+}
+
+}//end of x
+SDL_UnlockSurface(screen);
+}
+
+void ClearColour (Uint8 r, Uint8 g, Uint8 b, int x = 0, int y = 0, int end_x = SCREEN_WIDTH, int end_y = SCREEN_HEIGHT)
+{
+SDL_LockSurface (screen);
+for (int offset_x = x; offset_x < end_x; offset_x ++)
+{
+for (int offset_y = y; offset_y < end_y; offset_y ++)
+{
+SetPixel (offset_x, offset_y, r,g,b);
+}
+}
+SDL_UnlockSurface (screen);
+SDL_Flip (screen);
+}
+*/

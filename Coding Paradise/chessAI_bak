@@ -1,0 +1,169 @@
+class Coordinate
+{
+  public:
+	int x, y;
+
+	void makeCoord(int num)
+	{
+		y = 0;
+
+		while (num > 7)
+		{
+			num -= 7;
+			y++;
+		}
+		x = num;
+	}
+
+};
+
+int checkVictory (Figures board[8][8])
+{
+
+bool black = false, white = false; //assume mutual defeat
+
+for (int x = 0; x < 8; x++)
+for (int y = 0; y < 8; y++)
+{
+if (board[x][y] == king_b) black = true;
+else if (board[x][y] == king_w) white = true;
+
+}
+
+if (!black) return 1; //if white won, etc.
+if (!white) return 2;
+
+return 0;
+}
+
+int countScores (Figures board[8][8])
+{
+int score = 16;
+for (int x = 0; x < 8; x++)
+for (int y = 0; y < 8; y++)
+if (board [x][y] < 7 && board [x][y] != empty) score--;
+
+return 16 - score;
+}
+
+//pos1, pos2, new pos1, new pos 2
+vector <int> aiChooseMove(Figures board[8][8], int level = -1)
+{
+level ++; 
+
+	const int max =3;
+
+//handle final output
+{
+
+if (checkVictory(board) && level >0)
+{
+vector <int> output;
+output.push_back (level/5);
+return output;
+}
+else if (level == max)
+{
+vector <int> output;
+output.push_back (countScores(board));
+ return output; //if won, basically. but if lost too... to fix
+}
+}
+
+	Coordinate coordinate;
+
+	int position = -1;			// 0-63 :3
+
+	bool side = (level>0 && level%2 != 0) ? false:true;	// false = white
+
+vector <int> successes(0);
+vector <int> finalReturn (0);
+
+  while (position < 64)						// get next piece pos
+{
+
+//	if (position>0)
+	//	position++;
+
+	coordinate.makeCoord(position);
+
+	if (side && wcount < 16)
+		do
+		{
+			position++;
+			coordinate.makeCoord(position);
+		}while (board[coordinate.x][coordinate.y] < 7);
+
+	else if (bcount < 16)
+		do
+		{
+			position++;
+			coordinate.makeCoord(position);
+		} while (board[coordinate.x][coordinate.y] == empty
+			   || board[coordinate.x][coordinate.y] > 6);
+
+
+	vector <pair <int, int> > moves =  getMoves(coordinate.x, coordinate.y, board);
+
+
+
+
+	for (int i = 0; i < moves.size(); i++)
+//go through possible moves
+	{
+Figures figure = board[coordinate.x][coordinate.y];
+Figures figure2 = board[moves[i].first][moves[i].second];
+
+board[coordinate.x][coordinate.y] = empty;
+board[moves[i].first][moves[i].second] = figure;
+
+
+successes.push_back (aiChooseMove (board,level)[0]);
+
+if (level == 0)
+{
+finalReturn.push_back (coordinate.x);
+finalReturn.push_back (coordinate.y);
+finalReturn.push_back (moves[i].first);
+finalReturn.push_back (moves[i].second);
+}
+
+board[coordinate.x][coordinate.y] = figure;
+board [moves[i].first][moves[i].second] = figure2;
+   }
+
+}//end of main loop
+
+//get most efficient path and return it
+int min = successes[0];
+int minLoc = 0;
+
+for (int i = 1; i < successes.size(); i++)
+{
+if (min > successes[i])
+{
+min = successes[i];
+minLoc = i;
+}
+}
+
+
+vector<int> finalContainer(0);
+
+if (level == 0)
+{
+finalContainer.push_back (finalReturn[minLoc]);
+finalContainer.push_back (finalReturn[minLoc+1]);
+finalContainer.push_back (finalReturn[minLoc+2]);
+finalContainer.push_back (finalReturn[minLoc+3]);
+return finalContainer;
+}
+
+else
+{
+finalContainer.push_back(min);
+return finalContainer;
+}
+
+
+}

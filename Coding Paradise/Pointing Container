@@ -1,0 +1,31 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+
+class PointingContainer
+{
+public:
+vector <int*> container;
+void push_back (int& entity)
+{
+container.push_back (&entity);
+}
+int operator [] (int loc) {return *container[loc];}
+
+};
+
+
+int main ()
+{
+PointingContainer container;
+
+int number = 5;
+container.push_back(number);
+container[0] ++;
+cout << number;
+
+
+
+}
